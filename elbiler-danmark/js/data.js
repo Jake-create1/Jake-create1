@@ -1,9 +1,10 @@
 /* ------------------------------------------------------------------
-   Danish EV comparison — dataset
-   Figures are indicative Danish market data collected August 2026:
-   manufacturer WLTP claims, list prices incl. VAT & registration tax,
-   and aggregated expert/owner review scores. Always confirm with the
-   dealer before buying — prices move fast in this market.
+   Elbiler Danmark — datasæt
+   Tallene er vejledende danske markedstal indsamlet i august 2026:
+   producenternes WLTP-angivelser, vejledende priser inkl. moms og
+   registreringsafgift samt samlede ekspert- og ejervurderinger.
+   Bekræft altid hos forhandleren før køb — priserne flytter sig
+   hurtigt på det her marked.
    ------------------------------------------------------------------ */
 
 const CARS = [
@@ -13,7 +14,7 @@ const CARS = [
     model: 'Elroq',
     rank: 1,
     body: 'suv',
-    tagline: 'The default choice in 2026 — cheap, roomy, no drama.',
+    tagline: 'Standardvalget i 2026 — billig, rummelig, udramatisk.',
     priceFrom: 259995,
     priceTop: 344995,
     trimFrom: 'Elroq 50',
@@ -31,9 +32,9 @@ const CARS = [
     expert: 8.7,
     owner: 8.4,
     reviews: 1240,
-    pros: ['Best cabin space per krone in the class', 'Genuinely useful 570 km on the 85', 'Simple physical controls that just work'],
-    cons: ['Base Elroq 50 charges slower than the badge suggests', 'Interior plastics feel their price point', 'Softly damped — not a driver\'s car'],
-    verdict: 'Denmark\'s best-selling car full stop, not just its best-selling EV. The Elroq wins by refusing to be exciting: predictable range, sane pricing and a boot that swallows a family holiday. The 85 is the one to buy.'
+    pros: ['Mest kabineplads pr. krone i klassen', 'Reelt brugbare 570 km på Elroq 85', 'Enkle fysiske knapper, der bare virker'],
+    cons: ['Basismodellen Elroq 50 lader langsommere, end mærkatet antyder', 'Interiørplasten føles som sin prisklasse', 'Blødt affjedret — ingen førerbil'],
+    verdict: 'Danmarks mest solgte bil overhovedet — ikke bare den mest solgte elbil. Elroq vinder ved at nægte at være spændende: forudsigelig rækkevidde, fornuftige priser og et bagagerum, der sluger en familieferie. Det er 85-modellen, du skal købe.'
   },
   {
     id: 'bz4x',
@@ -41,7 +42,7 @@ const CARS = [
     model: 'bZ4X',
     rank: 2,
     body: 'suv',
-    tagline: 'The 2026 facelift fixed almost everything people complained about.',
+    tagline: 'Faceliftet i 2026 rettede næsten alt, folk klagede over.',
     priceFrom: 299990,
     priceTop: 399990,
     trimFrom: 'bZ4X Active 57,7 kWh',
@@ -59,9 +60,9 @@ const CARS = [
     expert: 8.3,
     owner: 8.6,
     reviews: 980,
-    pros: ['Huge reliability and resale reputation', 'Free fast charging deal bundled in Denmark', 'Battery pre-conditioning finally standard'],
-    cons: ['150 kW peak is mid-pack in 2026', 'Rear headroom is tight under the sloping roof', 'Infotainment is functional rather than clever'],
-    verdict: 'The early bZ4X was the punchline; this one is not. Range climbed past 560 km, the heat pump and pre-conditioning are standard, and Toyota\'s charging deal quietly makes it one of the cheapest cars here to actually run.'
+    pros: ['Stærkt ry for driftssikkerhed og gensalgsværdi', 'Aftale om gratis lynopladning følger med i Danmark', 'Forkonditionering af batteriet er endelig standard'],
+    cons: ['150 kW peak er midt i feltet i 2026', 'Hovedplads bagi er trang under det skrå tag', 'Infotainment er funktionelt snarere end smart'],
+    verdict: 'Den første bZ4X var pointen i vittigheden; det er den her ikke. Rækkevidden er kravlet over 560 km, varmepumpe og forkonditionering er standard, og Toyotas ladeaftale gør den stille og roligt til en af de billigste biler her at køre i.'
   },
   {
     id: 'modely',
@@ -69,7 +70,7 @@ const CARS = [
     model: 'Model Y',
     rank: 3,
     body: 'suv',
-    tagline: 'Still the benchmark for charging, still divisive inside.',
+    tagline: 'Stadig referencen på opladning, stadig delende indeni.',
     priceFrom: 304990,
     priceTop: 494990,
     trimFrom: 'Model Y RWD',
@@ -87,9 +88,9 @@ const CARS = [
     expert: 8.6,
     owner: 8.2,
     reviews: 2100,
-    pros: ['Fastest real-world charging stops of any car here', 'Supercharger network still the least stressful', 'Enormous total load space, front and rear'],
-    cons: ['Everything routed through one touchscreen', 'Ride is firm on Danish country roads', 'Price crept back above 300.000 kr in 2026'],
-    verdict: 'Fifteen minutes from 10 to 80% is not a spec-sheet trick — it changes how you plan a drive to Jutland. The cabin remains an acquired taste, but on charging and software Tesla is still the one everybody else is measured against.'
+    pros: ['De hurtigste ladestop i virkeligheden af alle biler her', 'Supercharger-netværket er stadig det mindst stressende', 'Enormt samlet lastrum, for og bag'],
+    cons: ['Alt styres gennem én touchskærm', 'Affjedringen er stram på danske landeveje', 'Prisen krøb tilbage over 300.000 kr. i 2026'],
+    verdict: 'Femten minutter fra 10 til 80 % er ikke et trick på papiret — det ændrer, hvordan du planlægger en tur til Jylland. Kabinen er stadig en tilvænning, men på opladning og software er Tesla stadig den, alle andre måles op imod.'
   },
   {
     id: 'enyaq',
@@ -97,7 +98,7 @@ const CARS = [
     model: 'Enyaq',
     rank: 4,
     body: 'suv',
-    tagline: 'The Elroq\'s bigger sibling, now cheaper than it was in 2024.',
+    tagline: 'Elroqs storebror, nu billigere end den var i 2024.',
     priceFrom: 299995,
     priceTop: 424995,
     trimFrom: 'Enyaq 60',
@@ -115,9 +116,9 @@ const CARS = [
     expert: 8.5,
     owner: 8.5,
     reviews: 1560,
-    pros: ['585 km and a 585 litre boot — rare combination', 'Facelift dropped the price while adding range', 'Quietest cabin in this group at motorway speed'],
-    cons: ['Nearly the same car as an Elroq for more money', 'Touch sliders below the screen still unlit on some trims', 'Big enough to be annoying in Copenhagen parking'],
-    verdict: 'If the Elroq is a size too small, this is the answer. The 2026 facelift is the story: more range, more standard kit, and a starting price that undercuts what the old car cost two years ago.'
+    pros: ['585 km og et bagagerum på 585 liter — sjælden kombination', 'Faceliftet sænkede prisen og hævede rækkevidden', 'Feltets mest stillegående kabine ved motorvejsfart'],
+    cons: ['Næsten samme bil som en Elroq til flere penge', 'Touch-sliderne under skærmen er stadig ubelyste på nogle udstyrsniveauer', 'Stor nok til at være irriterende ved parkering i København'],
+    verdict: 'Hvis Elroq er en størrelse for lille, er det her svaret. Faceliftet i 2026 er historien: mere rækkevidde, mere standardudstyr og en startpris, der underbyder, hvad den gamle bil kostede for to år siden.'
   },
   {
     id: 'id4',
@@ -125,7 +126,7 @@ const CARS = [
     model: 'ID.4',
     rank: 5,
     body: 'suv',
-    tagline: 'Fixed software, sober engineering, unexciting to look at.',
+    tagline: 'Softwaren er rettet, teknikken er sober, designet er anonymt.',
     priceFrom: 339995,
     priceTop: 429995,
     trimFrom: 'ID.4 Pure',
@@ -143,9 +144,9 @@ const CARS = [
     expert: 8.1,
     owner: 7.9,
     reviews: 1420,
-    pros: ['Backlit sliders and real buttons finally returned', 'Excellent long-distance ride comfort', 'Dense dealer and service network in Denmark'],
-    cons: ['Costs more than the mechanically similar Enyaq', 'Styling has aged into anonymity', 'Rear visibility is poor'],
-    verdict: 'The ID.4 spent years being the cautionary tale about car software. It is fine now — genuinely good, even — but its own group sells you the same platform for 40.000 kr less with a Škoda badge on it.'
+    pros: ['Belyste slidere og rigtige knapper er endelig tilbage', 'Fremragende komfort på lange ture', 'Tæt forhandler- og servicenet i Danmark'],
+    cons: ['Koster mere end den teknisk beslægtede Enyaq', 'Designet er ældet til anonymitet', 'Udsynet bagud er dårligt'],
+    verdict: 'ID.4 var i årevis skræmmeeksemplet på bilsoftware. Den er fin nu — faktisk rigtig god — men koncernens egen Škoda sælger dig den samme platform 40.000 kr. billigere.'
   },
   {
     id: 'q4',
@@ -153,7 +154,7 @@ const CARS = [
     model: 'Q4 e-tron',
     rank: 6,
     body: 'suv',
-    tagline: 'The premium-badge version of a platform you already know.',
+    tagline: 'Premium-mærket oven på en platform, du allerede kender.',
     priceFrom: 364990,
     priceTop: 429990,
     trimFrom: 'Q4 e-tron 45',
@@ -171,9 +172,9 @@ const CARS = [
     expert: 8.4,
     owner: 8.3,
     reviews: 870,
-    pros: ['Cabin quality is a clear step above the VW and Škoda', 'Facelift lifted range to 565 km', 'Strongest residual values in the group'],
-    cons: ['You pay roughly 65.000 kr for the four rings', 'Charging curve identical to far cheaper cars', 'Options list inflates the price quickly'],
-    verdict: 'Mechanically an Enyaq in a tailored suit. Whether that is worth the premium depends entirely on how much time you spend looking at the dashboard — and it is a very good dashboard.'
+    pros: ['Kabinekvaliteten er et klart trin over VW og Škoda', 'Faceliftet løftede rækkevidden til 565 km', 'Feltets stærkeste restværdi'],
+    cons: ['Du betaler cirka 65.000 kr. for de fire ringe', 'Ladekurven er identisk med langt billigere biler', 'Tilvalgslisten løber hurtigt prisen op'],
+    verdict: 'Teknisk en Enyaq i skræddersyet jakkesæt. Om det er pengene værd, afhænger helt af, hvor meget tid du bruger på at kigge på instrumentbrættet — og det er et rigtig godt instrumentbræt.'
   },
   {
     id: 'g6',
@@ -181,7 +182,7 @@ const CARS = [
     model: 'G6',
     rank: 7,
     body: 'suv',
-    tagline: '800 volts. Twelve minutes. Everything else is secondary.',
+    tagline: '800 volt. Tolv minutter. Alt andet er sekundært.',
     priceFrom: 299900,
     priceTop: 379900,
     trimFrom: 'G6 Standard Range',
@@ -199,9 +200,9 @@ const CARS = [
     expert: 8.5,
     owner: 8.1,
     reviews: 540,
-    pros: ['Fastest charging car in Denmark at 451 kW peak', '800V architecture across the whole range', 'Standard equipment list embarrasses the Germans'],
-    cons: ['Only a handful of Danish chargers can feed it fully', 'Dealer network is still thin outside the big cities', 'Unproven resale value'],
-    verdict: 'Twelve minutes from 10 to 80% is the headline, and it is real — when you can find a 400 kW charger. Even on ordinary 150 kW posts it holds peak power longer than almost anything else here. The risk is everything around the car, not the car.'
+    pros: ['Danmarks hurtigst ladende bil med 451 kW peak', '800V-arkitektur i hele modelrækken', 'Standardudstyret gør tyskerne flove'],
+    cons: ['Kun en håndfuld danske ladere kan give den fuld effekt', 'Forhandlernettet er stadig tyndt uden for de store byer', 'Uprøvet gensalgsværdi'],
+    verdict: 'Tolv minutter fra 10 til 80 % er overskriften, og den holder — når du kan finde en 400 kW-lader. Selv på almindelige 150 kW-standere holder den effekten længere end næsten alt andet her. Risikoen er alt det omkring bilen, ikke bilen selv.'
   },
   {
     id: 'chrplus',
@@ -209,7 +210,7 @@ const CARS = [
     model: 'C-HR+',
     rank: 8,
     body: 'suv',
-    tagline: 'The longest range in this comparison, for under 300.000 kr.',
+    tagline: 'Feltets længste rækkevidde, til under 300.000 kr.',
     priceFrom: 299990,
     priceTop: 319990,
     trimFrom: 'C-HR+ Pure 77 kWh',
@@ -227,9 +228,9 @@ const CARS = [
     expert: 8.4,
     owner: 8.2,
     reviews: 410,
-    pros: ['609 km WLTP — the range champion here', 'Sharpest-looking car in the group', 'Lowest consumption of any Toyota EV'],
-    cons: ['416 litre boot is the price of that roofline', 'Rear seat is dark and short on headroom', 'Only 150 kW charging'],
-    verdict: 'Toyota answered the range question and the price question in one car. It answers the practicality question much less convincingly — this is a coupé-SUV first, a family car second.'
+    pros: ['609 km WLTP — rækkeviddevinderen her', 'Feltets skarpeste design', 'Laveste forbrug af nogen Toyota-elbil'],
+    cons: ['416 liters bagagerum er prisen for taglinjen', 'Bagsædet er mørkt og lavt i loftet', 'Kun 150 kW opladning'],
+    verdict: 'Toyota har svaret på rækkeviddespørgsmålet og prisspørgsmålet i én bil. Den svarer langt mindre overbevisende på spørgsmålet om praktik — det her er en coupé-SUV først og en familiebil bagefter.'
   },
   {
     id: 'idbuzz',
@@ -237,7 +238,7 @@ const CARS = [
     model: 'ID. Buzz',
     rank: 9,
     body: 'van',
-    tagline: 'Nobody buys this on the spec sheet, and that is the point.',
+    tagline: 'Ingen køber den på databladet, og det er hele pointen.',
     priceFrom: 349995,
     priceTop: 399995,
     trimFrom: 'ID. Buzz Kort Life Pure',
@@ -255,9 +256,9 @@ const CARS = [
     expert: 8.0,
     owner: 8.8,
     reviews: 620,
-    pros: ['Space and visibility nothing else here matches', 'Up to seven seats on the long wheelbase', 'Highest owner satisfaction in this comparison'],
-    cons: ['Worst consumption of the group by a wide margin', 'Range collapses on the motorway in winter', 'Expensive for what is mechanically an ID.4'],
-    verdict: 'The numbers are the weakest here and owners rate it the highest — that gap is the whole review. Big price cuts in 2026 pulled the entry model under 350.000 kr, which is when the heart argument starts winning.'
+    pros: ['Plads og udsyn, som intet andet her matcher', 'Op til syv sæder på den lange akselafstand', 'Feltets højeste ejertilfredshed'],
+    cons: ['Klart feltets dårligste forbrug', 'Rækkevidden falder sammen på motorvejen om vinteren', 'Dyr for noget, der teknisk er en ID.4'],
+    verdict: 'Tallene er de svageste her, og ejerne giver den de højeste karakterer — den forskel er hele anmeldelsen. Store prisfald i 2026 trak indgangsmodellen under 350.000 kr., og det er der, hjerteargumentet begynder at vinde.'
   },
   {
     id: 'urbancruiser',
@@ -265,7 +266,7 @@ const CARS = [
     model: 'Urban Cruiser',
     rank: 10,
     body: 'suv',
-    tagline: 'The cheapest way into this list, with the compromises to match.',
+    tagline: 'Den billigste vej ind på listen, med de kompromiser det giver.',
     priceFrom: 234990,
     priceTop: 269990,
     trimFrom: 'Urban Cruiser 49 kWh',
@@ -283,13 +284,13 @@ const CARS = [
     expert: 7.4,
     owner: 7.8,
     reviews: 320,
-    pros: ['Cheapest new EV in the Danish top ten', 'Sliding rear bench is genuinely clever', 'Easy size for city parking'],
-    cons: ['67 kW DC charging is the weak point of the whole car', '45 minutes for a 10–80% stop on a road trip', 'Small boot and modest performance'],
-    verdict: 'Excellent as a second car or a commuter that lives on a home charger. Buy it for road trips and you will spend the savings on your own time — 45 minutes per stop adds up fast on the way to Skagen.'
+    pros: ['Den billigste nye elbil i den danske top ti', 'Den skydbare bagsæderække er reelt smart', 'Nem størrelse til byparkering'],
+    cons: ['67 kW DC-opladning er hele bilens svage punkt', '45 minutter for et 10–80 %-stop på langtur', 'Lille bagagerum og beskeden ydelse'],
+    verdict: 'Fremragende som bil nummer to eller som pendlerbil, der lever på en hjemmelader. Køb den til langture, og du bruger besparelsen på din egen tid — 45 minutter pr. stop løber hurtigt op på vejen til Skagen.'
   }
 ];
 
-/* Market context shown in the hero counters. */
+/* Markedstal til tællerne i toppen. */
 const MARKET = {
   evShare: 80,
   privateShare: 97,
@@ -299,12 +300,12 @@ const MARKET = {
   fastestCharge: Math.min(...CARS.map(c => c.charge1080))
 };
 
-/* Km of WLTP range recovered per 10 minutes on a 10–80% fast charge. */
+/* Km WLTP-rækkevidde hentet pr. 10 minutter ved en 10–80 %-lynopladning. */
 function kmPer10Min(car) {
   return Math.round((car.range * 0.7) / (car.charge1080 / 10));
 }
 
-/* Weighted overall score used for the "Best overall" ranking. */
+/* Vægtet samlet karakter, der bruges til rangeringen "Bedst samlet". */
 function overallScore(car) {
   const priceScore = 10 - ((car.priceFrom - MARKET.cheapest) / (494990 - MARKET.cheapest)) * 4;
   const rangeScore = (car.range / MARKET.longestRange) * 10;

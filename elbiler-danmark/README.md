@@ -1,69 +1,69 @@
-# Elbiler Danmark — EV Comparison
+# Elbiler Danmark — sammenligning af elbiler
 
-An interactive comparison of the ten best-selling electric cars in Denmark, focused on the four
-things that decide the purchase: **charging time**, **range**, **price** and **reviews**.
+En interaktiv sammenligning af de ti mest solgte elbiler i Danmark, med fokus på de fire ting,
+der afgør købet: **ladetid**, **rækkevidde**, **pris** og **anmeldelser**.
 
-Dark-blue interface with green accents, no build step, no dependencies — three static files.
+Mørkeblå brugerflade med grønne accentfarver. Ingen byggetrin, ingen afhængigheder — tre statiske filer.
 
-## What's in it
+## Hvad siden indeholder
 
-| Section | What it does |
+| Sektion | Hvad den gør |
 | --- | --- |
-| **Hero** | Animated node-network canvas, a live 10→80% charging ring, counters that count up on load |
-| **Models** | Ten cards with 3D tilt, pointer-tracking glow and rolling wheels; sort by popularity / price / range / charging / overall score, filter by budget, long range or fast charging, plus live search |
-| **Charging** | A 10–80% "race" with animated flowing charge bars, and a km-recovered-per-10-minutes chart |
-| **Range & price** | Switchable bar chart: WLTP range, starting price, range per 1.000 kr, consumption |
-| **Reviews** | Expert and owner scores with animated SVG score rings, pros/cons and a written verdict per car |
-| **Full table** | Every figure at once, click any column to sort; class leaders highlighted in green |
-| **Compare drawer** | Pick up to three cars with the `+` button for a side-by-side sheet that stars the winner in each row |
+| **Toppen** | Animeret canvas med et net af punkter, en levende 10→80 %-ladering og tællere, der tæller op ved indlæsning |
+| **Modeller** | Ti kort med 3D-hældning, lysskær der følger markøren og hjul der ruller; sortér efter popularitet / pris / rækkevidde / ladetid / samlet karakter, filtrér på pris, lang rækkevidde eller lynladning, plus løbende søgning |
+| **Opladning** | Et 10–80 %-kapløb med animerede ladebjælker og et diagram over kilometer hentet pr. 10 minutter |
+| **Rækkevidde & pris** | Diagram med skiftende mål: WLTP-rækkevidde, startpris, rækkevidde pr. 1.000 kr. og forbrug |
+| **Anmeldelser** | Ekspert- og ejerkarakterer i animerede SVG-ringe, plusser og minusser samt en skreven dom for hver bil |
+| **Fuld tabel** | Alle tal på én gang, klik på en kolonne for at sortere; klassens bedste markeret med grønt |
+| **Sammenligningspanel** | Vælg op til tre biler med `+`-knappen og få et opslag side om side, der stjernemarkerer vinderen i hver række |
 
-Every section animates in on scroll, and the whole thing collapses to a single column on mobile.
-`prefers-reduced-motion` is respected — animations are disabled rather than merely shortened.
+Alle sektioner toner ind, når man scroller, og hele siden falder sammen i én kolonne på mobil.
+`prefers-reduced-motion` bliver respekteret — animationerne slås fra frem for blot at blive kortere.
 
-## The cars
+## Bilerne
 
-Ranked by 2026 Danish new registrations:
+Rangeret efter nyindregistreringer i Danmark i 2026:
 
 1. Škoda Elroq · 2. Toyota bZ4X · 3. Tesla Model Y · 4. Škoda Enyaq · 5. VW ID.4
 6. Audi Q4 e-tron · 7. XPENG G6 · 8. Toyota C-HR+ · 9. VW ID. Buzz · 10. Toyota Urban Cruiser
 
-## Running it
+## Sådan kører du den
 
-No build, no install:
+Ingen installation, intet byggetrin:
 
 ```bash
 python3 -m http.server 8000
 # → http://localhost:8000
 ```
 
-Or just open `index.html` in a browser.
+Eller åbn bare `index.html` i en browser.
 
-## Structure
+## Filstruktur
 
 ```
-index.html        markup and section scaffolding
-css/style.css     theme tokens, layout, every animation
-js/data.js        the dataset + scoring helpers (edit this to update figures)
-js/app.js         rendering, charts, filtering, drawer, modal
+index.html        opmærkning og sektioner
+css/style.css     farver, layout og alle animationer
+js/data.js        datasættet + hjælpefunktioner til karakterer (rediger her for at opdatere tal)
+js/app.js         visning, diagrammer, filtrering, panel og detaljevindue
 ```
 
-All ten cars live in one array in `js/data.js`. Add an object there and it appears in the cards,
-all three charts, the reviews grid, the table and the comparison drawer automatically.
+Alle ti biler ligger i ét array i `js/data.js`. Tilføj et objekt der, og bilen dukker automatisk op
+i kortene, alle tre diagrammer, anmeldelserne, tabellen og sammenligningspanelet.
 
-## About the data
+## Om tallene
 
-Figures were collected in **August 2026** from manufacturer price lists, WLTP homologation numbers
-and aggregated Danish and international road tests.
+Tallene er indsamlet i **august 2026** fra producenternes prislister, WLTP-godkendelsestal og
+samlede danske og internationale køretests.
 
-- Prices are Danish list prices including VAT and registration tax, for the entry variant unless stated
-- Range is manufacturer WLTP for the best-performing variant of each model
-- Charging time is 10–80% on DC at optimal battery temperature
-- In Danish winter conditions, plan for roughly 25–30% less than the WLTP figure
+- Priser er danske vejledende priser inkl. moms og registreringsafgift, for indgangsvarianten medmindre andet er angivet
+- Rækkevidde er producentens WLTP for modellens bedste variant
+- Ladetid er 10–80 % på DC ved optimal batteritemperatur
+- I dansk vintervejr skal du regne med cirka 25–30 % mindre end WLTP-tallet
 
-Prices in this market move quickly and equipment levels vary. Confirm current figures with the
-dealer before buying. This project is informational and is not affiliated with any manufacturer
-or importer.
+Priserne på det her marked flytter sig hurtigt, og udstyrsniveauerne varierer. Bekræft de aktuelle
+tal hos forhandleren, før du køber. Projektet er informativt og er ikke tilknyttet nogen producent
+eller importør.
 
-## Licence
+## Licens
 
 MIT

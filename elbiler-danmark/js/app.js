@@ -1,15 +1,17 @@
 /* ------------------------------------------------------------------
-   Elbiler Danmark — interactions, charts and animations
+   Elbiler Danmark — interaktion, diagrammer og animationer
    ------------------------------------------------------------------ */
 
 const $  = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const kr = n => n.toLocaleString('da-DK');
+/* Dansk talformatering: punktum som tusindtalsskiller, komma som decimaltegn */
+const dk = n => n.toLocaleString('da-DK');
+const dec1 = n => n.toLocaleString('da-DK', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 /* ==================================================================
-   1. Hero canvas — a slow drifting grid of nodes with charge pulses
+   1. Canvas i toppen — et langsomt drivende net af punkter
    ================================================================== */
 
 function initCanvas() {
@@ -44,7 +46,7 @@ function initCanvas() {
       if (n.y < 0 || n.y > h) n.vy *= -1;
     }
 
-    // link nearby nodes — density reads as a circuit board
+    // forbind nærliggende punkter — tætheden læses som et printkort
     for (let i = 0; i < nodes.length; i++) {
       for (let j = i + 1; j < nodes.length; j++) {
         const a = nodes[i], b = nodes[j];
@@ -76,13 +78,13 @@ function initCanvas() {
 }
 
 /* ==================================================================
-   2. Hero charge percentage, synced to the CSS ring animation
+   2. Ladeprocent i toppen, synkroniseret med CSS-animationen på ringen
    ================================================================== */
 
 function initRingCounter() {
   const el = $('#ringPct');
   if (!el) return;
-  if (reduceMotion) { el.textContent = '80%'; return; }
+  if (reduceMotion) { el.textContent = '80 %'; return; }
 
   const CYCLE = 4500, RISE = 0.55, HOLD = 0.80;
   const start = performance.now();
@@ -93,13 +95,13 @@ function initRingCounter() {
     if (t < RISE)      pct = 10 + (t / RISE) * 70;
     else if (t < HOLD) pct = 80;
     else               pct = 80 - ((t - HOLD) / (1 - HOLD)) * 70;
-    el.textContent = Math.round(pct) + '%';
+    el.textContent = Math.round(pct) + ' %';
     requestAnimationFrame(tick);
   })(start);
 }
 
 /* ==================================================================
-   3. Nav, scroll progress, section highlighting
+   3. Menu, scroll-indikator og markering af aktiv sektion
    ================================================================== */
 
 function initNav() {
@@ -127,7 +129,7 @@ function initNav() {
 }
 
 /* ==================================================================
-   4. Reveal on scroll + animated counters
+   4. Indtoning ved scroll + tællere, der tæller op
    ================================================================== */
 
 const revealObserver = new IntersectionObserver(entries => {
@@ -144,12 +146,12 @@ function observeReveals() { $$('.reveal:not(.in)').forEach(el => revealObserver.
 function animateCount(el) {
   const target = +el.dataset.count;
   const prefix = el.dataset.prefix || '', suffix = el.dataset.suffix || '';
-  if (reduceMotion) { el.textContent = prefix + target + suffix; return; }
+  if (reduceMotion) { el.textContent = prefix + dk(target) + suffix; return; }
   const dur = 1600, t0 = performance.now();
   (function step(now) {
     const p = Math.min((now - t0) / dur, 1);
     const eased = 1 - Math.pow(1 - p, 3);
-    el.textContent = prefix + Math.round(target * eased).toLocaleString('da-DK') + suffix;
+    el.textContent = prefix + dk(Math.round(target * eased)) + suffix;
     if (p < 1) requestAnimationFrame(step);
   })(t0);
 }
@@ -166,7 +168,7 @@ function initCounters() {
 }
 
 /* ==================================================================
-   5. Car silhouettes
+   5. Bilsilhuetter
    ================================================================== */
 
 function carSvg(body) {
@@ -191,7 +193,7 @@ function carSvg(body) {
 }
 
 /* ==================================================================
-   6. Model cards
+   6. Modelkort
    ================================================================== */
 
 let sortKey = 'rank', filterKey = 'all', query = '';
@@ -222,22 +224,22 @@ function cardHtml(car) {
     <div class="card-top">
       <h3><span class="brand">${car.brand}</span>${car.model}</h3>
       <div class="card-actions">
-        <span class="rank-badge">#${car.rank} in DK</span>
-        <button class="compare-toggle" data-compare="${car.id}" aria-label="Add ${car.brand} ${car.model} to comparison">+</button>
+        <span class="rank-badge">Nr. ${car.rank} i DK</span>
+        <button class="compare-toggle" data-compare="${car.id}" aria-label="Tilføj ${car.brand} ${car.model} til sammenligningen">+</button>
       </div>
     </div>
     ${carSvg(car.body)}
     <p class="tagline">${car.tagline}</p>
     <div class="spec-row">
-      <div class="spec"><div class="v">${car.range}<small> km</small></div><div class="k">WLTP range</div></div>
-      <div class="spec"><div class="v">${car.charge1080}<small> min</small></div><div class="k">10–80%</div></div>
+      <div class="spec"><div class="v">${dk(car.range)}<small> km</small></div><div class="k">WLTP-rækkevidde</div></div>
+      <div class="spec"><div class="v">${car.charge1080}<small> min</small></div><div class="k">10–80 %</div></div>
       <div class="spec"><div class="v">${car.dcPeak}<small> kW</small></div><div class="k">Peak DC</div></div>
     </div>
     <div class="price-line">
-      <div class="price">${kr(car.priceFrom)} kr<span>From · ${car.trimFrom}</span></div>
+      <div class="price">${dk(car.priceFrom)} kr.<span>Fra · ${car.trimFrom}</span></div>
       <div class="stars">
         <span class="bar"><i data-fill="${score * 10}"></i></span>
-        <strong>${score.toFixed(1)}</strong>
+        <strong>${dec1(score)}</strong>
       </div>
     </div>
   </article>`;
@@ -251,10 +253,10 @@ function renderCards() {
   setTimeout(() => {
     grid.innerHTML = list.length
       ? list.map(cardHtml).join('')
-      : `<p class="empty-hint">No models match that filter.</p>`;
+      : `<p class="empty-hint">Ingen modeller matcher det filter.</p>`;
     grid.style.opacity = '1';
 
-    // stagger the reveal so the grid cascades in
+    // forskyd indtoningen, så gitteret ruller ind
     $$('.car-card', grid).forEach((el, i) => {
       el.style.transitionDelay = `${Math.min(i * 60, 420)}ms`;
     });
@@ -268,7 +270,7 @@ function renderCards() {
 
 function wireCards() {
   $$('.car-card').forEach(card => {
-    // pointer-tracking glow + subtle 3D tilt
+    // lysskær der følger markøren + let 3D-hældning
     card.addEventListener('pointermove', e => {
       const r = card.getBoundingClientRect();
       const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
@@ -321,7 +323,7 @@ function initToolbar() {
 }
 
 /* ==================================================================
-   7. Charging race + km-per-10-minutes chart
+   7. Ladekapløb + kilometer pr. 10 minutter
    ================================================================== */
 
 function renderRace() {
@@ -330,7 +332,7 @@ function renderRace() {
 
   $('#race').innerHTML = rows.map((c, i) => `
     <div class="race-row${i === 0 ? ' best' : ''}">
-      <div class="name">${c.model}<small>${c.brand} · ${c.battery} kWh</small></div>
+      <div class="name">${c.model}<small>${c.brand} · ${dk(c.battery)} kWh</small></div>
       <div class="race-track"><span class="flow" data-w="${(c.charge1080 / slowest) * 100}"></span>
         <span class="cap">${c.dcPeak} kW peak</span></div>
       <div class="time">${c.charge1080}<small> min</small></div>
@@ -351,7 +353,7 @@ function renderKmPer10() {
     <div class="bar-row">
       <div class="name">${c.brand} ${c.model}</div>
       <div class="bar-shell"><div class="bar-fill" data-w="${(kmPer10Min(c) / max) * 100}"></div></div>
-      <div class="val">${kmPer10Min(c)}<small> km</small></div>
+      <div class="val">${dk(kmPer10Min(c))}<small> km</small></div>
     </div>`).join('');
 
   $('#kmPer10').addEventListener('revealed', () => {
@@ -362,14 +364,14 @@ function renderKmPer10() {
 }
 
 /* ==================================================================
-   8. Switchable range / price / efficiency chart
+   8. Diagram med skiftende mål: rækkevidde / pris / forbrug
    ================================================================== */
 
 const CHART_DEFS = {
-  range:       { get: c => c.range,                                  fmt: v => `${v}<small> km</small>`,        desc: true,  alt: false },
-  priceFrom:   { get: c => c.priceFrom,                              fmt: v => `${kr(v)}<small> kr</small>`,    desc: false, alt: true  },
-  kmPerKrone:  { get: c => +(c.range / (c.priceFrom / 1000)).toFixed(2), fmt: v => `${v}<small> km</small>`,    desc: true,  alt: false },
-  consumption: { get: c => c.consumption,                            fmt: v => `${v}<small> kWh/100</small>`,   desc: false, alt: true  }
+  range:       { get: c => c.range,                                      fmt: v => `${dk(v)}<small> km</small>`,          desc: true,  alt: false },
+  priceFrom:   { get: c => c.priceFrom,                                  fmt: v => `${dk(v)}<small> kr.</small>`,         desc: false, alt: true  },
+  kmPerKrone:  { get: c => +(c.range / (c.priceFrom / 1000)).toFixed(2), fmt: v => `${dec1(v)}<small> km</small>`,        desc: true,  alt: false },
+  consumption: { get: c => c.consumption,                                fmt: v => `${dec1(v)}<small> kWh/100</small>`,   desc: false, alt: true  }
 };
 
 let chartKey = 'range';
@@ -404,21 +406,21 @@ function initChartTabs() {
 }
 
 /* ==================================================================
-   9. Reviews
+   9. Anmeldelser
    ================================================================== */
 
 function renderReviews() {
   const rows = [...CARS].sort((a, b) => (b.expert + b.owner) - (a.expert + a.owner));
 
   $('#reviewGrid').innerHTML = rows.map(c => {
-    const avg = ((c.expert + c.owner) / 2).toFixed(1);
+    const avg = (c.expert + c.owner) / 2;
     return `
     <article class="review-card reveal">
       <div class="review-head">
         <h3><small>${c.brand}</small>${c.model}</h3>
         <div class="score-ring">
           <svg width="62" height="62"><circle class="t" cx="31" cy="31" r="26"/><circle class="f" cx="31" cy="31" r="26" data-score="${avg}"/></svg>
-          <b>${avg}</b>
+          <b>${dec1(avg)}</b>
         </div>
       </div>
       <p class="verdict">${c.verdict}</p>
@@ -427,14 +429,14 @@ function renderReviews() {
         ${c.cons.map(p => `<li class="con"><span class="m">−</span>${p}</li>`).join('')}
       </ul>
       <div class="review-meta">
-        <span>Expert <b>${c.expert}</b></span>
-        <span>Owners <b>${c.owner}</b></span>
-        <span>Based on <b>${kr(c.reviews)}</b> ratings</span>
+        <span>Ekspert <b>${dec1(c.expert)}</b></span>
+        <span>Ejere <b>${dec1(c.owner)}</b></span>
+        <span>Baseret på <b>${dk(c.reviews)}</b> vurderinger</span>
       </div>
     </article>`;
   }).join('');
 
-  // attach before observing — the ring fills as each card scrolls in
+  // tilknyt før observation — ringen fyldes, når kortet ruller ind
   $$('#reviewGrid .review-card').forEach((card, i) => {
     card.style.transitionDelay = `${Math.min(i * 55, 380)}ms`;
     card.addEventListener('revealed', () => {
@@ -446,7 +448,7 @@ function renderReviews() {
 }
 
 /* ==================================================================
-   10. Full table
+   10. Den fulde tabel
    ================================================================== */
 
 let tableSort = { col: 'rank', desc: false };
@@ -466,15 +468,15 @@ const cls = (car, key) => car[key] === BEST[key] ? ' class="hi"' : '';
 
 function ratePill(v) {
   const level = v >= 8.5 ? 'good' : v >= 8 ? 'mid' : 'low';
-  return `<span class="pill ${level}">${v.toFixed(1)}</span>`;
+  return `<span class="pill ${level}">${dec1(v)}</span>`;
 }
 
 function renderTable() {
   const rows = [...CARS].sort((a, b) => {
     const key = tableSort.col === 'model' ? null : tableSort.col;
     if (!key) return tableSort.desc
-      ? `${b.brand}${b.model}`.localeCompare(`${a.brand}${a.model}`)
-      : `${a.brand}${a.model}`.localeCompare(`${b.brand}${b.model}`);
+      ? `${b.brand}${b.model}`.localeCompare(`${a.brand}${a.model}`, 'da-DK')
+      : `${a.brand}${a.model}`.localeCompare(`${b.brand}${b.model}`, 'da-DK');
     return tableSort.desc ? b[key] - a[key] : a[key] - b[key];
   });
 
@@ -482,12 +484,12 @@ function renderTable() {
     <tr>
       <td>${c.rank}</td>
       <td class="model"><b>${c.model}</b><small>${c.brand} · ${c.trimFrom}</small></td>
-      <td${cls(c, 'priceFrom')}>${kr(c.priceFrom)} kr</td>
-      <td${cls(c, 'range')}>${c.range} km</td>
+      <td${cls(c, 'priceFrom')}>${dk(c.priceFrom)} kr.</td>
+      <td${cls(c, 'range')}>${dk(c.range)} km</td>
       <td${cls(c, 'charge1080')}>${c.charge1080} min</td>
       <td${cls(c, 'dcPeak')}>${c.dcPeak} kW</td>
-      <td${cls(c, 'battery')}>${c.battery} kWh</td>
-      <td${cls(c, 'trunk')}>${c.trunk} L</td>
+      <td${cls(c, 'battery')}>${dk(c.battery)} kWh</td>
+      <td${cls(c, 'trunk')}>${dk(c.trunk)} L</td>
       <td>${ratePill(c.expert)}</td>
       <td>${ratePill(c.owner)}</td>
     </tr>`).join('');
@@ -506,24 +508,24 @@ function initTable() {
 }
 
 /* ==================================================================
-   11. Compare drawer
+   11. Sammenligningspanel
    ================================================================== */
 
 const VS_ROWS = [
-  { label: 'Price from',      get: c => `${kr(c.priceFrom)} kr`,  cmp: c => -c.priceFrom },
-  { label: 'Top variant',     get: c => `${kr(c.priceTop)} kr`,   cmp: null },
-  { label: 'WLTP range',      get: c => `${c.range} km`,          cmp: c => c.range },
-  { label: '10–80% charge',   get: c => `${c.charge1080} min`,    cmp: c => -c.charge1080 },
-  { label: 'Peak DC power',   get: c => `${c.dcPeak} kW`,         cmp: c => c.dcPeak },
-  { label: 'Km per 10 min',   get: c => `${kmPer10Min(c)} km`,    cmp: c => kmPer10Min(c) },
-  { label: 'Battery',         get: c => `${c.battery} kWh`,       cmp: c => c.battery },
-  { label: 'Consumption',     get: c => `${c.consumption} kWh/100 km`, cmp: c => -c.consumption },
-  { label: 'Power',           get: c => `${c.power} hp`,          cmp: c => c.power },
-  { label: '0–100 km/h',      get: c => `${c.accel} s`,           cmp: c => -c.accel },
-  { label: 'Boot space',      get: c => `${c.trunk} L`,           cmp: c => c.trunk },
-  { label: 'Expert score',    get: c => c.expert.toFixed(1),      cmp: c => c.expert },
-  { label: 'Owner score',     get: c => c.owner.toFixed(1),       cmp: c => c.owner },
-  { label: 'Overall',         get: c => overallScore(c).toFixed(1), cmp: c => overallScore(c) }
+  { label: 'Pris fra',           get: c => `${dk(c.priceFrom)} kr.`,          cmp: c => -c.priceFrom },
+  { label: 'Topvariant',         get: c => `${dk(c.priceTop)} kr.`,           cmp: null },
+  { label: 'WLTP-rækkevidde',    get: c => `${dk(c.range)} km`,               cmp: c => c.range },
+  { label: '10–80 % opladning',  get: c => `${c.charge1080} min`,             cmp: c => -c.charge1080 },
+  { label: 'Peak DC-effekt',     get: c => `${c.dcPeak} kW`,                  cmp: c => c.dcPeak },
+  { label: 'Km pr. 10 min.',     get: c => `${dk(kmPer10Min(c))} km`,         cmp: c => kmPer10Min(c) },
+  { label: 'Batteri',            get: c => `${dk(c.battery)} kWh`,            cmp: c => c.battery },
+  { label: 'Forbrug',            get: c => `${dec1(c.consumption)} kWh/100 km`, cmp: c => -c.consumption },
+  { label: 'Effekt',             get: c => `${dk(c.power)} hk`,               cmp: c => c.power },
+  { label: '0–100 km/t',         get: c => `${dec1(c.accel)} s`,              cmp: c => -c.accel },
+  { label: 'Bagagerum',          get: c => `${dk(c.trunk)} L`,                cmp: c => c.trunk },
+  { label: 'Ekspertkarakter',    get: c => dec1(c.expert),                    cmp: c => c.expert },
+  { label: 'Ejerkarakter',       get: c => dec1(c.owner),                     cmp: c => c.owner },
+  { label: 'Samlet',             get: c => dec1(overallScore(c)),             cmp: c => overallScore(c) }
 ];
 
 function togglePick(id) {
@@ -545,7 +547,7 @@ function renderDrawer() {
 
   if (!cars.length) { closeDrawer(); return; }
 
-  $('#drawerCount').textContent = `${cars.length} of 3 selected`;
+  $('#drawerCount').textContent = `${cars.length} af 3 valgt`;
 
   const cols = `grid-template-columns: 150px repeat(${cars.length}, minmax(120px, 1fr));`;
   let html = `<div class="vs-grid" style="${cols}">`;
@@ -564,7 +566,7 @@ function renderDrawer() {
 
   $('#drawerBody').innerHTML = html;
   drawer.classList.add('open');
-  // keep the drawer from hiding the cards it was opened from
+  // hold panelet fra at skjule de kort, det blev åbnet fra
   requestAnimationFrame(() => {
     document.body.style.paddingBottom = drawer.offsetHeight + 'px';
   });
@@ -589,7 +591,7 @@ function initDrawer() {
 }
 
 /* ==================================================================
-   12. Detail modal
+   12. Detaljevindue
    ================================================================== */
 
 function openModal(id) {
@@ -597,36 +599,36 @@ function openModal(id) {
   if (!c) return;
 
   $('#modalBox').innerHTML = `
-    <button class="close-x" id="modalClose" aria-label="Close">✕</button>
-    <span class="rank-badge">#${c.rank} best-selling EV in Denmark</span>
+    <button class="close-x" id="modalClose" aria-label="Luk">✕</button>
+    <span class="rank-badge">Nr. ${c.rank} mest solgte elbil i Danmark</span>
     <h2 style="margin:14px 0 6px;font-size:2rem">${c.brand} ${c.model}</h2>
     <p style="color:var(--text-dim)">${c.tagline}</p>
     ${carSvg(c.body)}
     <div class="modal-specs">
-      <div class="spec"><div class="v">${kr(c.priceFrom)}<small> kr</small></div><div class="k">From · ${c.trimFrom}</div></div>
-      <div class="spec"><div class="v">${kr(c.priceTop)}<small> kr</small></div><div class="k">Top · ${c.trimTop}</div></div>
-      <div class="spec"><div class="v">${c.range}<small> km</small></div><div class="k">WLTP range (best)</div></div>
-      <div class="spec"><div class="v">${c.rangeBase}<small> km</small></div><div class="k">WLTP range (entry)</div></div>
-      <div class="spec"><div class="v">${c.charge1080}<small> min</small></div><div class="k">10–80% DC</div></div>
-      <div class="spec"><div class="v">${c.dcPeak}<small> kW</small></div><div class="k">Peak DC power</div></div>
-      <div class="spec"><div class="v">${c.acKw}<small> kW</small></div><div class="k">AC home charging</div></div>
-      <div class="spec"><div class="v">${c.battery}<small> kWh</small></div><div class="k">Usable battery</div></div>
-      <div class="spec"><div class="v">${c.consumption}<small> kWh</small></div><div class="k">Per 100 km</div></div>
-      <div class="spec"><div class="v">${c.power}<small> hp</small></div><div class="k">Max power</div></div>
-      <div class="spec"><div class="v">${c.accel}<small> s</small></div><div class="k">0–100 km/h</div></div>
-      <div class="spec"><div class="v">${c.trunk}<small> L</small></div><div class="k">Boot space</div></div>
+      <div class="spec"><div class="v">${dk(c.priceFrom)}<small> kr.</small></div><div class="k">Fra · ${c.trimFrom}</div></div>
+      <div class="spec"><div class="v">${dk(c.priceTop)}<small> kr.</small></div><div class="k">Top · ${c.trimTop}</div></div>
+      <div class="spec"><div class="v">${dk(c.range)}<small> km</small></div><div class="k">WLTP-rækkevidde (bedste)</div></div>
+      <div class="spec"><div class="v">${dk(c.rangeBase)}<small> km</small></div><div class="k">WLTP-rækkevidde (indgang)</div></div>
+      <div class="spec"><div class="v">${c.charge1080}<small> min</small></div><div class="k">10–80 % på DC</div></div>
+      <div class="spec"><div class="v">${c.dcPeak}<small> kW</small></div><div class="k">Peak DC-effekt</div></div>
+      <div class="spec"><div class="v">${c.acKw}<small> kW</small></div><div class="k">AC-hjemmeopladning</div></div>
+      <div class="spec"><div class="v">${dk(c.battery)}<small> kWh</small></div><div class="k">Brugbart batteri</div></div>
+      <div class="spec"><div class="v">${dec1(c.consumption)}<small> kWh</small></div><div class="k">Pr. 100 km</div></div>
+      <div class="spec"><div class="v">${dk(c.power)}<small> hk</small></div><div class="k">Maks. effekt</div></div>
+      <div class="spec"><div class="v">${dec1(c.accel)}<small> s</small></div><div class="k">0–100 km/t</div></div>
+      <div class="spec"><div class="v">${dk(c.trunk)}<small> L</small></div><div class="k">Bagagerum</div></div>
     </div>
-    <h3 style="margin-bottom:10px">Verdict</h3>
+    <h3 style="margin-bottom:10px">Dommen</h3>
     <p class="verdict">${c.verdict}</p>
     <ul class="pc" style="margin-top:18px">
       ${c.pros.map(p => `<li class="pro"><span class="m">+</span>${p}</li>`).join('')}
       ${c.cons.map(p => `<li class="con"><span class="m">−</span>${p}</li>`).join('')}
     </ul>
     <div class="review-meta">
-      <span>Expert <b>${c.expert}</b></span>
-      <span>Owners <b>${c.owner}</b></span>
-      <span>Overall <b>${overallScore(c).toFixed(1)}</b></span>
-      <span><b>${kr(c.reviews)}</b> ratings</span>
+      <span>Ekspert <b>${dec1(c.expert)}</b></span>
+      <span>Ejere <b>${dec1(c.owner)}</b></span>
+      <span>Samlet <b>${dec1(overallScore(c))}</b></span>
+      <span><b>${dk(c.reviews)}</b> vurderinger</span>
     </div>`;
 
   $('#modal').classList.add('open');
@@ -645,7 +647,7 @@ function initModal() {
 }
 
 /* ==================================================================
-   Boot
+   Opstart
    ================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
