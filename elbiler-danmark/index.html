@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="da">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Elbiler Danmark — Compare Denmark's Most Popular Electric Cars</title>
-<meta name="description" content="Side-by-side comparison of the ten best-selling electric cars in Denmark: charging time, WLTP range, Danish prices in DKK and expert and owner reviews.">
+<title>Elbiler Danmark — Sammenlign Danmarks mest populære elbiler</title>
+<meta name="description" content="Sammenligning side om side af de ti mest solgte elbiler i Danmark: ladetid, WLTP-rækkevidde, danske priser i kroner samt ekspert- og ejeranmeldelser.">
 <meta name="theme-color" content="#04091a">
-<meta property="og:title" content="Elbiler Danmark — Compare Denmark's Most Popular EVs">
-<meta property="og:description" content="Charging time, range, price and reviews for Denmark's ten best-selling electric cars.">
+<meta property="og:title" content="Elbiler Danmark — Sammenlign Danmarks mest populære elbiler">
+<meta property="og:description" content="Ladetid, rækkevidde, pris og anmeldelser for Danmarks ti mest solgte elbiler.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="da_DK">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -19,7 +20,7 @@
 
 <div id="progress"></div>
 
-<!-- Shared SVG gradients -->
+<!-- Fælles SVG-gradienter -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <linearGradient id="ringgrad" x1="0" y1="0" x2="1" y2="1">
@@ -39,15 +40,15 @@
       <span class="bolt" aria-hidden="true">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
       </span>
-      <span>Elbiler Danmark<small>EV comparison 2026</small></span>
+      <span>Elbiler Danmark<small>Elbil-sammenligning 2026</small></span>
     </a>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+    <button class="nav-toggle" id="navToggle" aria-label="Vis/skjul menu">☰</button>
     <div class="nav-links" id="navLinks">
-      <a href="#models">Models</a>
-      <a href="#charging">Charging</a>
-      <a href="#range">Range &amp; price</a>
-      <a href="#reviews">Reviews</a>
-      <a href="#table">Full table</a>
+      <a href="#models">Modeller</a>
+      <a href="#charging">Opladning</a>
+      <a href="#range">Rækkevidde &amp; pris</a>
+      <a href="#reviews">Anmeldelser</a>
+      <a href="#table">Fuld tabel</a>
     </div>
   </div>
 </nav>
@@ -56,26 +57,26 @@
   <canvas id="grid-canvas" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
-      <span class="eyebrow"><span class="dot"></span>Updated August 2026</span>
-      <h1 class="hero-title">Denmark's ten best-selling <span class="grad">electric cars</span>, measured properly.</h1>
+      <span class="eyebrow"><span class="dot"></span>Opdateret august 2026</span>
+      <h1 class="hero-title">Danmarks ti mest solgte <span class="grad">elbiler</span>, målt ordentligt.</h1>
       <p class="lede">
-        Eight out of ten new cars registered in Denmark are now electric. We compared the ten
-        that Danes actually buy on the four things that decide the purchase:
-        <strong>charging time</strong>, <strong>real range</strong>, <strong>price in kroner</strong> and what
-        <strong>reviewers and owners</strong> say after living with them.
+        Otte ud af ti nye biler, der bliver indregistreret i Danmark, er nu elbiler. Vi har
+        sammenlignet de ti, danskerne rent faktisk køber, på de fire ting, der afgør købet:
+        <strong>ladetid</strong>, <strong>reel rækkevidde</strong>, <strong>pris i kroner</strong> og hvad
+        <strong>anmeldere og ejere</strong> siger, når de har levet med dem.
       </p>
       <div class="hero-cta">
         <a href="#models" class="btn btn-primary">
-          Explore the ten
+          Se de ti
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
         </a>
-        <a href="#table" class="btn btn-ghost">Jump to full table</a>
+        <a href="#table" class="btn btn-ghost">Hop til fuld tabel</a>
       </div>
       <div class="hero-stats">
-        <div class="stat"><div class="num" data-count="10" data-suffix="">0</div><div class="lbl">Models compared</div></div>
-        <div class="stat"><div class="num" data-count="12" data-suffix=" min">0</div><div class="lbl">Fastest 10–80%</div></div>
-        <div class="stat"><div class="num" data-count="609" data-suffix=" km">0</div><div class="lbl">Longest range</div></div>
-        <div class="stat"><div class="num" data-count="235" data-prefix="" data-suffix="k kr">0</div><div class="lbl">Cheapest entry</div></div>
+        <div class="stat"><div class="num" data-count="10">0</div><div class="lbl">Modeller i alt</div></div>
+        <div class="stat"><div class="num" data-count="12" data-suffix=" min">0</div><div class="lbl">Hurtigste 10–80 %</div></div>
+        <div class="stat"><div class="num" data-count="609" data-suffix=" km">0</div><div class="lbl">Længste rækkevidde</div></div>
+        <div class="stat"><div class="num" data-count="234990">0</div><div class="lbl">Billigste, kr.</div></div>
       </div>
     </div>
 
@@ -87,46 +88,46 @@
           <circle class="fill" cx="130" cy="130" r="120"/>
         </svg>
         <div class="center">
-          <div class="pct" id="ringPct">10%</div>
-          <div class="cap">Charging 10 → 80%</div>
+          <div class="pct" id="ringPct">10 %</div>
+          <div class="cap">Oplader 10 → 80 %</div>
         </div>
       </div>
     </div>
   </div>
-  <div class="scroll-hint"><span>Scroll</span><span class="line"></span></div>
+  <div class="scroll-hint"><span>Rul ned</span><span class="line"></span></div>
 </header>
 
 <main>
 
-<!-- =================== MODELS =================== -->
+<!-- =================== MODELLER =================== -->
 <section id="models">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="kicker">The line-up</span>
-      <h2>The cars Danes are actually buying</h2>
-      <p>Ranked by 2026 new registrations in Denmark. Tap any card for the full breakdown, or use the
-        <strong>+</strong> button to drop up to three cars into the side-by-side comparison.</p>
+      <span class="kicker">Feltet</span>
+      <h2>Bilerne danskerne rent faktisk køber</h2>
+      <p>Rangeret efter nyindregistreringer i Danmark i 2026. Tryk på et kort for hele gennemgangen,
+        eller brug <strong>+</strong>-knappen til at lægge op til tre biler i sammenligningen side om side.</p>
     </div>
 
     <div class="toolbar reveal">
       <div class="group">
-        <span class="group-label">Sort</span>
-        <button class="chip on" data-sort="rank">Popularity</button>
-        <button class="chip" data-sort="priceFrom">Price</button>
-        <button class="chip" data-sort="range">Range</button>
-        <button class="chip" data-sort="charge1080">Charging</button>
-        <button class="chip" data-sort="score">Best overall</button>
+        <span class="group-label">Sortér</span>
+        <button class="chip on" data-sort="rank">Popularitet</button>
+        <button class="chip" data-sort="priceFrom">Pris</button>
+        <button class="chip" data-sort="range">Rækkevidde</button>
+        <button class="chip" data-sort="charge1080">Ladetid</button>
+        <button class="chip" data-sort="score">Bedst samlet</button>
       </div>
       <div class="group">
-        <span class="group-label">Filter</span>
-        <button class="chip on" data-filter="all">All</button>
-        <button class="chip" data-filter="budget">Under 300k</button>
+        <span class="group-label">Filtrér</span>
+        <button class="chip on" data-filter="all">Alle</button>
+        <button class="chip" data-filter="budget">Under 300.000</button>
         <button class="chip" data-filter="longrange">550+ km</button>
-        <button class="chip" data-filter="fast">Fast charging</button>
+        <button class="chip" data-filter="fast">Lynladning</button>
       </div>
       <div class="search-box">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="search" id="search" placeholder="Search model…" aria-label="Search models">
+        <input type="search" id="search" placeholder="Søg model…" aria-label="Søg model">
       </div>
     </div>
 
@@ -134,68 +135,69 @@
   </div>
 </section>
 
-<!-- =================== CHARGING =================== -->
+<!-- =================== OPLADNING =================== -->
 <section id="charging">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="kicker">Charging time</span>
-      <h2>How long you actually stand still</h2>
-      <p>Every bar is a 10–80% DC fast charge — the stop you make on a drive from Copenhagen to Aarhus.
-        Peak kW makes the headlines, but the time below is what you feel.</p>
+      <span class="kicker">Ladetid</span>
+      <h2>Hvor længe du reelt holder stille</h2>
+      <p>Hver bjælke er en 10–80 %-lynopladning på DC — det stop, du laver på turen fra København
+        til Aarhus. Peak-kW giver overskrifterne, men det er tiden nedenfor, du mærker.</p>
     </div>
     <div class="race reveal" id="race"></div>
 
     <div class="sec-head reveal" style="margin-top:64px">
-      <span class="kicker">Charging efficiency</span>
-      <h2>Kilometres recovered per 10 minutes plugged in</h2>
-      <p>A better metric than peak power: how much WLTP range each car puts back for every ten minutes
-        you spend at the charger during a 10–80% session.</p>
+      <span class="kicker">Ladeeffektivitet</span>
+      <h2>Kilometer hentet pr. 10 minutter i stikket</h2>
+      <p>Et bedre mål end peak-effekt: hvor meget WLTP-rækkevidde hver bil lægger tilbage for hver
+        ti minutter, du står ved laderen under en 10–80 %-opladning.</p>
     </div>
     <div class="bars reveal" id="kmPer10"></div>
   </div>
 </section>
 
-<!-- =================== RANGE & PRICE =================== -->
+<!-- =================== RÆKKEVIDDE & PRIS =================== -->
 <section id="range">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="kicker">Range &amp; price</span>
-      <h2>What the kroner buy you</h2>
-      <p>WLTP figures are optimistic for everyone equally — treat them as a ranking, not a promise.
-        In Danish winter conditions, plan for roughly 25–30% less.</p>
+      <span class="kicker">Rækkevidde &amp; pris</span>
+      <h2>Hvad kronerne køber</h2>
+      <p>WLTP-tallene er lige optimistiske for alle — brug dem som en rangering, ikke et løfte.
+        I dansk vintervejr skal du regne med cirka 25–30 % mindre.</p>
     </div>
 
     <div class="chart-tabs reveal">
-      <button class="chip on" data-chart="range">WLTP range</button>
-      <button class="chip" data-chart="priceFrom">Starting price</button>
-      <button class="chip" data-chart="kmPerKrone">Range per 1.000 kr</button>
-      <button class="chip" data-chart="consumption">Consumption</button>
+      <button class="chip on" data-chart="range">WLTP-rækkevidde</button>
+      <button class="chip" data-chart="priceFrom">Startpris</button>
+      <button class="chip" data-chart="kmPerKrone">Rækkevidde pr. 1.000 kr.</button>
+      <button class="chip" data-chart="consumption">Forbrug</button>
     </div>
 
     <div class="bars reveal" id="mainChart"></div>
   </div>
 </section>
 
-<!-- =================== REVIEWS =================== -->
+<!-- =================== ANMELDELSER =================== -->
 <section id="reviews">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="kicker">Reviews</span>
-      <h2>The verdict after living with them</h2>
-      <p>Scores blend Danish and international road tests with aggregated owner ratings. Where the two
-        disagree — the ID. Buzz being the clearest case — the gap tells you more than either number alone.</p>
+      <span class="kicker">Anmeldelser</span>
+      <h2>Dommen efter at have levet med dem</h2>
+      <p>Karaktererne blander danske og internationale køretests med samlede ejervurderinger.
+        Hvor de to er uenige — ID. Buzz er det tydeligste tilfælde — siger forskellen mere end
+        nogen af tallene alene.</p>
     </div>
     <div class="review-grid" id="reviewGrid"></div>
   </div>
 </section>
 
-<!-- =================== TABLE =================== -->
+<!-- =================== TABEL =================== -->
 <section id="table">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="kicker">Everything at once</span>
-      <h2>The full comparison table</h2>
-      <p>Click any column heading to sort. Green cells mark the class leader for that measure.</p>
+      <span class="kicker">Det hele på én gang</span>
+      <h2>Den fulde sammenligningstabel</h2>
+      <p>Klik på en kolonneoverskrift for at sortere. Grønne celler markerer klassens bedste for det mål.</p>
     </div>
     <div class="table-scroll reveal">
       <table id="bigTable">
@@ -203,14 +205,14 @@
           <tr>
             <th data-col="rank" class="sorted">#<span class="arrow">▲</span></th>
             <th data-col="model">Model<span class="arrow">▲</span></th>
-            <th data-col="priceFrom">Price from<span class="arrow">▲</span></th>
-            <th data-col="range">WLTP range<span class="arrow">▲</span></th>
-            <th data-col="charge1080">10–80%<span class="arrow">▲</span></th>
+            <th data-col="priceFrom">Pris fra<span class="arrow">▲</span></th>
+            <th data-col="range">WLTP-rækkevidde<span class="arrow">▲</span></th>
+            <th data-col="charge1080">10–80 %<span class="arrow">▲</span></th>
             <th data-col="dcPeak">Peak DC<span class="arrow">▲</span></th>
-            <th data-col="battery">Battery<span class="arrow">▲</span></th>
-            <th data-col="trunk">Boot<span class="arrow">▲</span></th>
-            <th data-col="expert">Expert<span class="arrow">▲</span></th>
-            <th data-col="owner">Owners<span class="arrow">▲</span></th>
+            <th data-col="battery">Batteri<span class="arrow">▲</span></th>
+            <th data-col="trunk">Bagagerum<span class="arrow">▲</span></th>
+            <th data-col="expert">Ekspert<span class="arrow">▲</span></th>
+            <th data-col="owner">Ejere<span class="arrow">▲</span></th>
           </tr>
         </thead>
         <tbody id="tableBody"></tbody>
@@ -221,20 +223,20 @@
 
 </main>
 
-<!-- =================== COMPARE DRAWER =================== -->
+<!-- =================== SAMMENLIGNINGSPANEL =================== -->
 <div id="drawer" aria-live="polite">
   <div class="wrap">
     <div class="drawer-head">
-      <h3>Side by side</h3>
+      <h3>Side om side</h3>
       <span class="count" id="drawerCount"></span>
-      <button class="close" id="drawerClose" aria-label="Close comparison">✕</button>
+      <button class="close" id="drawerClose" aria-label="Luk sammenligning">✕</button>
     </div>
     <div id="drawerBody"></div>
   </div>
 </div>
 
 <!-- =================== MODAL =================== -->
-<div id="modal" role="dialog" aria-modal="true" aria-label="Car details">
+<div id="modal" role="dialog" aria-modal="true" aria-label="Detaljer om bilen">
   <div class="modal-box" id="modalBox"></div>
 </div>
 
@@ -246,36 +248,36 @@
           <span class="bolt" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
           </span>
-          <span>Elbiler Danmark<small>EV comparison 2026</small></span>
+          <span>Elbiler Danmark<small>Elbil-sammenligning 2026</small></span>
         </div>
-        <p>An independent comparison of the electric cars topping Denmark's registration statistics.
-          No dealer affiliations, no referral links.</p>
+        <p>En uafhængig sammenligning af de elbiler, der topper den danske indregistreringsstatistik.
+          Ingen forhandleraftaler, ingen henvisningslinks.</p>
       </div>
       <div>
-        <h4>Sections</h4>
+        <h4>Sektioner</h4>
         <ul>
-          <li><a href="#models">The ten models</a></li>
-          <li><a href="#charging">Charging time</a></li>
-          <li><a href="#range">Range &amp; price</a></li>
-          <li><a href="#reviews">Reviews</a></li>
-          <li><a href="#table">Full table</a></li>
+          <li><a href="#models">De ti modeller</a></li>
+          <li><a href="#charging">Ladetid</a></li>
+          <li><a href="#range">Rækkevidde &amp; pris</a></li>
+          <li><a href="#reviews">Anmeldelser</a></li>
+          <li><a href="#table">Fuld tabel</a></li>
         </ul>
       </div>
       <div>
-        <h4>How to read this</h4>
+        <h4>Sådan læser du det</h4>
         <ul>
-          <li>Prices are Danish list prices incl. VAT and registration tax</li>
-          <li>Range is manufacturer WLTP for the best variant</li>
-          <li>Charging time is 10–80% on DC at optimal temperature</li>
-          <li>Winter range: subtract roughly 25–30%</li>
+          <li>Priser er danske vejledende priser inkl. moms og registreringsafgift</li>
+          <li>Rækkevidde er producentens WLTP for den bedste variant</li>
+          <li>Ladetid er 10–80 % på DC ved optimal batteritemperatur</li>
+          <li>Vinterrækkevidde: træk cirka 25–30 % fra</li>
         </ul>
       </div>
     </div>
     <p class="disclaimer">
-      Data collected August 2026 from manufacturer price lists, WLTP homologation figures and
-      aggregated Danish and international road tests. Prices in this market move quickly and
-      equipment levels vary — always confirm current figures with the dealer before you buy.
-      This site is informational and is not affiliated with any manufacturer or importer.
+      Data indsamlet i august 2026 fra producenternes prislister, WLTP-godkendelsestal og samlede
+      danske og internationale køretests. Priserne på det her marked flytter sig hurtigt, og
+      udstyrsniveauerne varierer — bekræft altid de aktuelle tal hos forhandleren, før du køber.
+      Siden er informativ og er ikke tilknyttet nogen producent eller importør.
     </p>
   </div>
 </footer>
